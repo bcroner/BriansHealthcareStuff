@@ -1,8 +1,8 @@
 # BriansHealthcareStuff
 
-Healthcare at five price levels, from a kit that rides in a car to a national research hospital. Care is done by AGI robots that follow the same written protocols human nurses and doctors follow.
+Healthcare at five price levels, from a kit that rides in a car to a national research hospital. Care is done by AGI robots that follow the same written protocols human nurses and doctors follow, with no human clinicians in the chain of care.
 
-Monthly expenses are up to 1/3 of the upfront price.
+Monthly expenses are up to 1/3 of the upfront price, including health insurance.
 
 $10.0K: Entry-level. Three packages: one for a room, one for a car, one for a smaller regional jet.
 
@@ -16,7 +16,7 @@ $1.00T: Network at the scale of a giant VA hospital, the hospital the US Preside
 
 ## Specification
 
-Version 0.2, draft:
+Version 0.3, draft:
 
 - [docs/SPEC.md](docs/SPEC.md): all five price levels
 - [docs/TIER-10K.md](docs/TIER-10K.md): the three $10.0K packages in detail

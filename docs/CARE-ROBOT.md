@@ -1,12 +1,12 @@
-# The Care Bot, version 0.2
+# The Care Bot, version 0.3
 
-**The owner's design decision:** all care, at every price level, is done by AGI robots that follow specific written instructions, the same ones human nurses and doctors must follow.
+**The owner's design decision:** all care, at every price level, is done by AGI robots that follow specific written instructions, the same ones human nurses and doctors must follow. No human clinicians are in the chain of care.
 
 **Where it stands today:** no such robot exists. [GrabABot](https://github.com/bcroner/GrabABot) has a safety supervisor and a bridge to a real research robot, but no care skills. This page is the route from here to the design.
 
 ## 1. How it works
 
-1. **Every action comes from a protocol**: numbered, versioned, and approved by a named clinician.
+1. **Every action comes from a protocol**: numbered, versioned, and signed off by a named reviewer.
 2. **The robot does what the step says and nothing else.** It cannot invent a step.
 3. **Everything is logged**: protocol, version, step, result.
 4. **Same protocol, every level.** A step works the same way in a bedroom and in a $1.00T hospital.
@@ -26,37 +26,51 @@ The evidence cuts both ways:
 
 So the runner has one fixed rule: **anything the protocol does not list ends in a hand-off.** That includes an unexpected answer, a failed action, a dead sensor, or the patient saying no.
 
-**Hand-off goes to** a licensed human clinician, or 911. **[proposed]** Later it could go first to a more capable robot at the next price level, with a human wherever the law requires one.
+### The hand-off chain is all robots
+
+| Step | Who | What it does |
+|---|---|---|
+| 1 | The robot at the bedside, car or jet | Runs the protocol |
+| 2 | House or clinic robot | Picks up at the exact step that failed, with the full log |
+| 3 | Hospital robot | Same, with more skills and equipment |
+| 4 | Research hospital robot | Hardest cases; writes new protocols from what went wrong |
+| Last | Emergency services | If no robot can continue, keep the person safe and call 911 |
+
+`run_chain()` in [`robot/protocol.py`](../robot/protocol.py) does this now, in simulation.
+
+A more capable robot must bring **something new**: another skill, sensor or protocol. Passing a problem to a second robot with the same limits only adds delay.
+
+911 still reaches human dispatchers and ambulance crews. The project does not run its own ambulances, so removing that step would leave people with nobody.
 
 ## 3. Levels of robot care
 
 A robot is allowed up to a set level. A step above it ends in a hand-off.
 
-| Level | Robot does | Needed first |
+| Level | Robot does | Proof needed before it touches a patient |
 |---|---|---|
 | **0** | Watch, remind, call for help, guide a person | Reviewed protocols, home safety tests |
 | **1** | Fetch, clean, carry, read instruments | Reliable grasping; a stop button that always works |
-| **2** | Touch: help someone sit up, run the patient lift, change a dressing | FDA clearance for that use; force limits tested on dummies |
-| **3** | Give medicines already prescribed | Everything above, plus identity, dose and allergy checks |
-| **4** | Diagnose, prescribe, do procedures | Clearance for each use, and a change in law in most places |
+| **2** | Touch: help someone sit up, run the patient lift, change a dressing | Force limits tested on dummies, then supervised trials with volunteers |
+| **3** | Give medicines | Everything above, plus identity, dose and allergy checks with a measured error rate |
+| **4** | Diagnose, prescribe, do procedures | Trials for each use showing results at least as good as good human care |
 
-**What is real in 2026:**
+**The proof is there to protect patients, whatever the law says.** A robot that has not been tested can injure or kill someone.
 
-- Hospital robots such as Moxi [carry supplies and medicines](https://www.cbsnews.com/news/robots-hospitals-health-care-moxi) and leave touching patients to staff. That is level 1.
-- State and federal rules [restrict prescribing to licensed professionals](https://thenextweb.com/news/utah-ai-prescription-refills-doctronic?type=AI). Utah waived its rules for one AI that renews existing prescriptions, and the state's medical licensing board asked for a halt.
-- So levels 0 and 1 can be built now. Level 4 depends on lawmakers as much as engineers.
+**What is real in 2026:** hospital robots such as Moxi [carry supplies and medicines](https://www.cbsnews.com/news/robots-hospitals-health-care-moxi), which is level 1. Levels 2 to 4 still have to be built and proven.
+
+**Legal status, for the record:** the design does not depend on today's law, but operating it does. Prescribing is [restricted to licensed professionals](https://thenextweb.com/news/utah-ai-prescription-refills-doctronic?type=AI), and robots that treat patients are likely to count as medical devices under FDA rules. Utah's waiver for an AI that renews prescriptions shows one legal way in: a state-approved pilot.
 
 ## 4. Rules at every level
 
 1. **911 first.** The robot never delays the call to finish a protocol.
-2. **The patient can refuse**, at any time, and can always ask for a human.
+2. **The patient can refuse**, at any time, and can leave for human care elsewhere. The robot never blocks that.
 3. **A stop button and a stop word** halt motion at once, without dropping or trapping anyone.
 4. **Losing power, network or a sensor** means: stop safely and hand off.
 5. **No self-changes.** The robot cannot edit protocols or raise its own level.
 6. **Cameras and records belong to the patient.** Nothing leaves the home without consent, except in an emergency call.
 7. **Someone is accountable.** Each protocol and each robot has a named responsible party and insurance.
 
-A known gap: at levels 0 and 1 the robot cannot do CPR. If a person collapses with nobody else there, it can only call for help and bring the AED. That is why two adults still take the class.
+A known gap: at levels 0 and 1 the robot cannot do CPR. If a person collapses with nobody else there, it can only call for help and bring the AED. That is why two adults in the family still take the class.
 
 ## 5. Next steps
 
@@ -64,4 +78,4 @@ A known gap: at levels 0 and 1 the robot cannot do CPR. If a person collapses wi
 2. Connect the runner to GrabABot's safety supervisor, so either one can stop the robot.
 3. Run `kit-check` on the research robot.
 4. Have a nurse list the ten most common home-care tasks, and write a protocol for each.
-5. Ask the FDA early which level 2 uses need clearance, and by which route.
+5. Pick one level 2 task and design its trial, including how it is stopped if someone is hurt.

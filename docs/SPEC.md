@@ -1,4 +1,4 @@
-# BriansHealthcareStuff specification, version 0.2
+# BriansHealthcareStuff specification, version 0.3
 
 **Status: draft.** The $10.0K level is worked out in [TIER-10K.md](TIER-10K.md), and the robots that do the care in [CARE-ROBOT.md](CARE-ROBOT.md). The other four are outlines.
 
@@ -22,12 +22,12 @@ The first two are the owner's decisions. The rest are **[proposed]**.
 
 | Rule | Meaning |
 |---|---|
-| Robots do the care | AGI robots follow specific written protocols, the same ones human nurses and doctors follow. See [CARE-ROBOT.md](CARE-ROBOT.md) for what they can do at each stage. |
-| Monthly ceiling | One third of upfront, as in [SophiesBakeries](https://github.com/bcroner/SophiesBakeries). |
+| Robots do all the care | AGI robots follow specific written protocols, the same ones human nurses and doctors follow. No human clinicians are in the chain of care. See [CARE-ROBOT.md](CARE-ROBOT.md) for what they can do at each stage. |
+| Monthly ceiling | One third of upfront, **including health insurance**. |
 | Hand-off | Every level knows when to pass a patient up, and how. A level that cannot hand off is not finished. |
 | One record | The patient owns a record that moves with them, in the FHIR standard format. |
-| Hand-off off-protocol | When the protocol runs out, the robot stops safely and hands off to a licensed clinician. |
-| Robot level | No robot works above the level it is cleared and permitted for. People do the rest until then. |
+| Robot-to-robot hand-off | When the protocol runs out, the robot stops safely and hands off to a more capable robot, up through the levels. If none can continue, it calls emergency services. |
+| Robot level | No robot does a task on patients until tests show it is at least as safe as a good human at that task. |
 | Cleared devices | Anything that diagnoses or treats is FDA-cleared or approved. The project's own designs start with things that are not medical devices, such as bags, mounts and furniture. |
 | Emergency care first | Nobody is refused emergency care over payment. |
 
@@ -47,8 +47,8 @@ $1.00T is also about six years of [all VA medical care at the 2026 level, $167.7
 
 ## 4. Level 2: $1.00M, entire house or transoceanic jet
 
-- **House:** step-free entry, wide doors, accessible bathroom, elevator or lift if there are stairs; one care suite with ceiling lift, medical bed and room for visiting nurses; whole-house air filtration and water treatment; generator plus battery; remote monitoring; Care Bots for nursing, home imaging and lab draws.
-- **Jet:** approved stretcher installation, oxygen supply, patient monitor, power, and a ground-based doctor on call. A Care Bot approved for flight, or a trained attendant until one exists, flies when there is a patient. Equipment alone does not make it an air ambulance.
+- **House:** step-free entry, wide doors, accessible bathroom, elevator or lift if there are stairs; one care suite with ceiling lift, medical bed and space for a Care Bot to work on every side; whole-house air filtration and water treatment; generator plus battery; remote monitoring; Care Bots for nursing, home imaging and lab draws.
+- **Jet:** approved stretcher installation, oxygen supply, patient monitor, power, and a link to a more capable robot on the ground. A Care Bot approved for flight travels with the patient. Equipment alone does not make it an air ambulance.
 - **Hardest problem:** an ocean crossing can put the nearest hospital hours away. The design must state how long it can keep someone stable.
 - **Links to:** [BriansPrivateJets](https://github.com/bcroner/BriansPrivateJets).
 - **Decide first:** house, jet, or both within $1.00M? Is certifying the jet installation a separate budget?
@@ -57,10 +57,10 @@ $1.00T is also about six years of [all VA medical care at the 2026 level, $167.7
 
 - **Purpose:** a repeatable clinic people can use the same day, with evening and weekend hours.
 - **Site:** exam rooms, procedure room, lab, X-ray and ultrasound, pharmacy, dental, vision, mental health, physical therapy, and video visits.
-- **Robots:** intake, measurements, cleaning, lab handling and follow-up first; exams and treatment as each use is cleared.
-- **Private practice version:** one licensed doctor supervising robots in a smaller copy of the same design, sharing the network's lab, billing and records.
+- **Robots:** all roles. Each one opens when its robot has passed testing, starting with intake, measurements, cleaning and lab handling.
+- **Private practice version:** one to three doctor robots in a smaller copy of the same design, sharing the network's lab, billing and records.
 - **Rules:** professional and facility licenses, CLIA for labs, DEA registration for controlled drugs, HIPAA privacy, radiation rules, accessibility, malpractice cover. They vary by state.
-- **Decide first:** first city, cost per site, and which licensed clinicians take the hand-offs. Some states restrict non-doctors from owning practices.
+- **Decide first:** first city, cost per site, and who is accountable for each clinic's robots.
 
 ## 6. Level 4: $10.0B, regional hospital
 
@@ -69,14 +69,14 @@ $1.00T is also about six years of [all VA medical care at the 2026 level, $167.7
 - **Resilience:** keeps running through a long power, water or network failure, and expands for a disaster or epidemic.
 - **Rules:** everything in level 3, plus hospital license, Medicare certification, EMTALA, trauma designation, and in some states a certificate of need.
 - **Decide first:** region, bed count, build new or take over a failing hospital.
-- **Main limit:** care, not buildings. Hospitals are short of staff now, and today's licensing and staffing rules assume humans. Plan to open with human staff and hand work to robots as each use is cleared.
+- **Main limit:** care, not buildings. A robot-only hospital can open only the services its robots have been proven to do, so it grows service by service.
 
 ## 7. Level 5: $1.00T, national medical center and research institute
 
 - **Purpose:** the hardest cases, and the research that improves every other level.
 - **Hospital:** veterans' care including prosthetics, spinal injury, burns, blindness and trauma recovery; every specialty; a secure suite for a head of state. Walter Reed has [251 beds and about 6,600 full-time staff](https://freida.ama-assn.org/institution/230275), so "giant" is about depth, not beds alone.
 - **Institute:** genomics, drug discovery, imaging, data science, vaccine and medicine manufacturing, and clinical trials beside the patients they serve.
-- **Robots:** this is where new protocols are written, tested in trials and approved, then sent to every other level.
+- **Robots:** this is where new protocols are written, tested in trials and proven, then sent to every other level.
 - **Rules:** everything in level 4, plus independent ethics review of human research, FDA oversight of trials, biosafety, and animal research rules.
 - **Output:** results, data and methods published openly, with patients' privacy protected, and useful findings pushed down to level 1.
 - **Decide first:** one campus or several, relation to the VA and the military, how the endowment is split between care and research.
@@ -89,6 +89,6 @@ Walter Reed, the VA, the Broad Institute, Scripps Research and all product maker
 
 1. Have a doctor, a paramedic, a nurse and a pharmacist review the three $10.0K packages.
 2. Get the first robot protocol, `kit-check`, reviewed and run it on a real robot.
-3. Write the hand-off sheet: one page that goes with the patient from the robot to an ambulance.
+3. Write the hand-off sheet: one page that goes with the patient from robot to robot, or to an ambulance.
 4. Set a cost per site for levels 3 and 4.
 5. Flesh out the $1.00M level.

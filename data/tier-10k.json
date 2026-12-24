@@ -1,6 +1,6 @@
 {
  "tier": "$10.0K",
- "revision": "0.2",
+ "revision": "0.3",
  "priced_on": "2026-12-24",
  "ceiling_usd": 10000,
  "monthly_fraction": 0.3333333333,
@@ -9,13 +9,6 @@
   "_src": "KFF 2026 Employer Health Benefits Survey, https://www.kff.org/private-insurance/workers-now-pay-7471-on-average-annually-for-family-health-coverage-up-9-or-621-from-2025-benchmark-employer-health-benefits-survey-finds/",
   "employer_share_paid": 7471,
   "full_premium": 28303
- },
- "dpc": {
-  "_src": "adult: https://www.medicaleconomics.com/view/five-surprising-findings-about-the-state-of-direct-primary-care ; child: midpoint of $20 to $50, https://www.ama-assn.org/medical-residents/transition-resident-attending/pondering-direct-primary-care-10-potential-benefits",
-  "adults": 2,
-  "adult_fee": 98.46,
-  "children": 6,
-  "child_fee": 35.0
  },
  "deductible": {
   "_src": "average deductible $1,955 (https://www.fiercehealthcare.com/payers/kff-employer-family-premiums-5-28k-2026); twice that per family is an assumption",

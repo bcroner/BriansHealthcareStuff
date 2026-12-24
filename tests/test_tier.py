@@ -28,7 +28,7 @@ class TestTier(unittest.TestCase):
         for line in tier.markdown(self.d).splitlines():
             self.assertIn(line, self.doc)
         self.assertIn(tier.usd(tier.upfront(self.d, list(self.d["packages"]))["total"]), self.doc)
-        self.assertIn(tier.usd(-tier.monthly(self.d, "room", "full_premium", False)["Left under the ceiling"]), self.doc)
+        self.assertIn(tier.usd(-tier.monthly(self.d, "room", "full_premium")["Left under the ceiling"]), self.doc)
 
 if __name__ == "__main__":
     unittest.main()

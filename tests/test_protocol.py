@@ -42,6 +42,23 @@ class TestProtocol(unittest.TestCase):
         P.run(load("unresponsive"), lambda s: order.append(s["id"]) or ans[s["id"]], 1, simulation=True)
         self.assertLess(order.index("call"), order.index("aed"))
 
+    def test_chain_resumes_at_the_failed_step(self):
+        seen = []
+        first = lambda s: "ok" if s["id"] == "aed" else "unsure"
+        second = lambda s: seen.append(s["id"]) or "ok"
+        out, who, log = P.run_chain(load("kit-check"), [("bedside", 1, first), ("clinic", 1, second)], simulation=True)
+        self.assertEqual((out, who, seen), ("done", "clinic", ["meds", "temp", "supplies"]))
+        self.assertEqual(log[1]["robot"], "bedside")
+
+    def test_chain_exhausted_is_an_emergency(self):
+        lost = lambda s: "unsure"
+        self.assertEqual(P.run_chain(load("kit-check"), [("a", 1, lost), ("b", 4, lost)], simulation=True)[:2], ("emergency", None))
+        self.assertEqual(P.run_chain(load("kit-check"), [], simulation=True)[0], "emergency")
+
+    def test_chain_cannot_skip_review(self):
+        with self.assertRaises(P.Refused):
+            P.run_chain(load("kit-check"), [("a", 1, lambda s: "ok")])
+
     def test_loops_and_bad_targets_stop(self):
         p = load("kit-check"); p["steps"][0]["next"]["ok"] = "aed"; p["steps"] = p["steps"][:1]
         self.assertEqual(P.run(p, lambda s: "ok", 1, simulation=True)[0], "handoff")

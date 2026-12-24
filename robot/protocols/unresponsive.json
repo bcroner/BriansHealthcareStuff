@@ -4,5 +4,5 @@
   {"id":"call","level":0,"do":"Call 911 on speaker. Sound the alarm for every person nearby.","next":{"connected":"aed","no answer":"call_other"}},
   {"id":"call_other","level":0,"do":"Send the satellite emergency message.","next":{"sent":"aed"}},
   {"id":"aed","level":1,"do":"Bring the AED to the person's side and open it.","next":{"delivered":"guide"}},
-  {"id":"guide","level":0,"do":"Hand control to the 911 dispatcher and the AED's voice. Hold the light and repeat their instructions to the person helping, until responders take over.","next":{"responders arrived":"handoff"}}
+  {"id":"guide","level":0,"do":"Hand control to the 911 dispatcher and the AED's voice. Hold the light and repeat their instructions to the person helping, until responders take over.","next":{"responders arrived":"done"}}
  ]}

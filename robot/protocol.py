@@ -4,6 +4,8 @@
 
 The robot may only do what a step says. Anything else -- an answer the protocol does not list, a failed
 action, a missing sensor, a refusal, an action above the robot's permitted level -- ends in a hand-off.
+A hand-off goes to the next robot in the chain, which picks up at the same step. If no robot can continue,
+the outcome is 'emergency': keep the person safe and call emergency services.
 A protocol without a named reviewer runs in simulation only.
 """
 import json, sys
@@ -29,13 +31,13 @@ def validate(p):
             seen.add(i); todo += by[i]["next"].values()
     return bad + [f"{i}: never reached" for i in ids if i not in seen]
 
-def run(p, act, permitted_level, simulation=False, max_steps=200):
+def run(p, act, permitted_level, simulation=False, max_steps=200, start=None):
     """act(step) returns a result string. Returns (outcome, log); outcome is 'done' or 'handoff'."""
     if validate(p):
         raise Refused("; ".join(validate(p)))
     if not simulation and not p.get("reviewed_by"):
         raise Refused(f"{p['id']} has no named clinical reviewer")
-    by, cur, log = {s["id"]: s for s in p["steps"]}, p["steps"][0]["id"], []
+    by, cur, log = {s["id"]: s for s in p["steps"]}, start or p["steps"][0]["id"], []
     def note(step, result, to):
         log.append({"protocol": p["id"], "version": p["version"], "step": step, "result": result, "next": to})
     while len(log) < max_steps:
@@ -53,6 +55,18 @@ def run(p, act, permitted_level, simulation=False, max_steps=200):
         cur = to
     note(cur, "too many steps", "handoff")
     return "handoff", log
+
+def run_chain(p, robots, simulation=False):
+    """robots: [(name, permitted_level, act), ...], least capable first.
+    Returns (outcome, name of the robot that finished or None, log); outcome is 'done' or 'emergency'."""
+    log, start = [], None
+    for name, level, act in robots:
+        out, part = run(p, act, level, simulation=simulation, start=start)
+        log += [{"robot": name, **e} for e in part]
+        if out == "done":
+            return "done", name, log
+        start = part[-1]["step"]
+    return "emergency", None, log
 
 if __name__ == "__main__":
     with open(sys.argv[1]) as f:
