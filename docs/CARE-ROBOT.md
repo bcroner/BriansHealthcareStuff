@@ -24,7 +24,7 @@ The evidence cuts both ways:
 - **For robots:** doctors in the same area [differ widely in how often they give appropriate care](https://news.harvard.edu/study-finds-significant/), even where clear guidelines have existed for years. A robot would be consistent.
 - **Against protocol-only care:** guidelines are mostly written for one disease at a time. Family doctors report they [fit poorly when a patient has several](https://pmc.ncbi.nlm.nih.gov/articles/PMC4636666), and that they adjust for the person.
 
-So the runner has one fixed rule: **anything the protocol does not list ends in a hand-off.** That includes an unexpected answer, a failed action, a dead sensor, or the patient saying no.
+So the runner has one fixed rule: **anything the protocol does not list ends in a hand-off.** That includes an unexpected answer, a failed action, or a dead sensor. If the patient says no, the task ends.
 
 ### The hand-off chain is all robots
 

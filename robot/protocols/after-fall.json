@@ -28,6 +28,7 @@
    "do": "Ask what hurts. Ask whether they hit their head, and whether the back, neck or hip hurts. Look for bleeding or a limb at an odd angle.",
    "next": {
     "no injury": "thinner",
+    "only a small scrape or bruise": "thinner",
     "any of these": "emergency"
    }
   },

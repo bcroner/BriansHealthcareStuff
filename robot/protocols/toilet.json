@@ -7,10 +7,7 @@
  "needs": [
   "mobility plan"
  ],
- "sources": [
-  "https://www.fda.gov/medical-devices/bed-rail-safety/safety-concerns-about-bed-rails",
-  "https://medlineplus.gov/ency/patientinstructions/000427.htm"
- ],
+ "sources": [],
  "make_safe": "Help the person sit on the nearest stable seat. If they are already going down, guide them slowly to the floor and protect the head. Stay with them.",
  "steps": [
   {
