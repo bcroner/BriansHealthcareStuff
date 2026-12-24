@@ -30,7 +30,13 @@ class TestCareList(unittest.TestCase):
     def test_one_voter_decides_both_ways(self):
         self.assertEqual(self.ans(vote("limit", 1, 0, 1)), "not provided here")
         self.assertEqual(self.ans(vote("limit", 1, 0, 1), vote("restore", 1, 0, 2)), "provide")
-        self.assertEqual(self.ans(vote("limit", 1, 0, 1, "pain relief"), t="pain relief"), "not provided here")
+
+    def test_protected_care_needs_half_the_roll_to_vote(self):
+        for t in self.d["protected"]:
+            self.assertEqual(self.ans(vote("limit", 1, 0, 1, t), t=t), "provide")
+            self.assertEqual(self.ans(vote("limit", 49, 0, 1, t), t=t), "provide")
+            self.assertEqual(self.ans(vote("limit", 50, 0, 1, t), t=t), "not provided here")
+            self.assertEqual(self.ans(vote("limit", 50, 0, 1, t), vote("restore", 1, 0, 2, t), t=t), "provide")
 
     def test_nobody_voting_changes_nothing(self):
         self.assertEqual(self.ans(vote("limit", 0, 0, 1)), "provide")

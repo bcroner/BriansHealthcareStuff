@@ -1,4 +1,4 @@
-# BriansHealthcareStuff specification, version 0.7
+# BriansHealthcareStuff specification, version 0.8
 
 **Status: draft.** The $10.0K level is worked out in [TIER-10K.md](TIER-10K.md), and the robots that do the care in [CARE-ROBOT.md](CARE-ROBOT.md). The other four are outlines.
 
@@ -86,7 +86,7 @@ $1.00T is also about six years of [all VA medical care at the 2026 level, $167.7
 
 Walter Reed, the VA, the Broad Institute, Scripps Research and all product makers are reference points for quality and scale. None is connected with this project.
 
-## 9. Road to version 0.8
+## 9. Road to version 0.9
 
 1. Have a doctor, a paramedic, a nurse and a pharmacist review the three $10.0K packages.
 2. Get `kit-check` and the [ten home-care protocols](PROTOCOLS.md) reviewed, and run `kit-check` on a real robot.

@@ -16,7 +16,7 @@ $1.00T: Network at the scale of a giant VA hospital, the hospital the US Preside
 
 ## Specification
 
-Version 0.7, draft:
+Version 0.8, draft:
 
 - [docs/SPEC.md](docs/SPEC.md): all five price levels
 - [docs/TIER-10K.md](docs/TIER-10K.md): the three $10.0K packages in detail

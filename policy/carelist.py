@@ -46,8 +46,8 @@ def limited(d, treatment, now):
         if v["question"].get("treatment") != treatment or v["closed_at"] > now or question_problems(v["question"]):
             continue
         if v["kind"] == "limit":
-            bar = r["protected_bar"] if treatment in d["protected"] else r["limit_bar"]
-            state = state or decide(v["ballot"], bar, r["limit_quorum"])
+            kind = "protected" if treatment in d["protected"] else "limit"
+            state = state or decide(v["ballot"], r[kind + "_bar"], r[kind + "_quorum"])
         elif v["kind"] == "restore":
             state = state and not decide(v["ballot"], r["restore_bar"])
     return state
