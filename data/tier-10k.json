@@ -1,0 +1,51 @@
+{
+ "tier": "$10.0K", "revision": "0.1", "priced_on": "2026-12-24",
+ "ceiling_usd": 10000, "monthly_fraction": 0.3333333333, "sales_tax": 0.08,
+ "_places": "where each item normally is: go = go-bag that travels with the family, car = stays in the car, room = bedroom",
+ "items": [
+  {"id":"aed","name":"Philips HeartStart Home AED (M5068A)","place":"go","qty":1,"list":1600.00,"now":1600.00,"basis":"quoted","life_y":8,"src":"https://aedshop.philips.com/us/products/heartstart-home-aed.html"},
+  {"id":"bed","name":"Full-electric homecare bed set, foam mattress, half rails","place":"room","qty":1,"list":999.00,"now":999.00,"basis":"quoted","life_y":10,"src":"https://www.walmart.com/ip/2062015630"},
+  {"id":"oximeter","name":"Masimo MightySat Medical pulse oximeter","place":"go","qty":1,"list":299.99,"now":299.99,"basis":"quoted","life_y":4,"src":"https://shop.masimo.com/en-us/product/health-monitoring/137737.html"},
+  {"id":"exam","name":"TytoCare home exam kit","place":"go","qty":1,"list":299.99,"now":299.99,"basis":"old list price","life_y":4,"src":"https://www.bestbuy.com/site/reviews/tytocare-tytohome-remote-exam-kit-white/6332714"},
+  {"id":"ecg","name":"KardiaMobile 6L personal ECG","place":"go","qty":1,"list":129.00,"now":129.00,"basis":"quoted","life_y":5,"src":"https://www.walmart.com/ip/951877725"},
+  {"id":"bp","name":"Omron 5 Series upper-arm blood pressure monitor","place":"go","qty":1,"list":54.99,"now":49.49,"basis":"quoted","life_y":5,"src":"https://www.walmart.com/browse/health-medicine/omron-upper-arm-bp-monitors/976760_1005860_1161882_5775476"},
+  {"id":"bleed_go","name":"NAR bleeding control kit with C-A-T tourniquet (go-bag)","place":"go","qty":1,"list":66.19,"now":66.19,"basis":"quoted","life_y":5,"src":"https://www.narescue.com/public-access-individual-bleeding-control-kit-vacuum-sealed.html"},
+  {"id":"bleed_car","name":"NAR bleeding control kit with C-A-T tourniquet (car)","place":"car","qty":1,"list":66.19,"now":66.19,"basis":"quoted","life_y":5,"src":"https://www.narescue.com/public-access-individual-bleeding-control-kit-vacuum-sealed.html"},
+  {"id":"naloxone","name":"Naloxone nasal spray, over the counter, 2 doses","place":"go","qty":1,"list":44.99,"now":34.97,"basis":"quoted","life_y":3,"src":"https://www.thepricer.org/how-much-does-narcan-cost/"},
+  {"id":"class","name":"Red Cross Adult and Pediatric First Aid/CPR/AED class","place":"people","qty":2,"list":129.00,"now":129.00,"basis":"quoted","life_y":2,"taxable":false,"src":"https://www.redcross.org/take-a-class/classes/adult-and-pediatric-first-aid%2Fcpr%2Faed-bl-r.25/a65Vx000006hcgA.html"}
+ ],
+ "_allowances": "name, place, qty, unit price, life in years. Estimates, not quotes.",
+ "allowances": [
+  ["Infant/child AED pads","go",1,130,2],
+  ["Go-bag, padded, with labeled pouches","go",1,120,8],
+  ["First-aid supplies: dressings, splint, burn gel, cold packs, gloves, masks","go",1,150,3],
+  ["Over-the-counter medicines, chosen with a pharmacist","go",1,150,2],
+  ["Two thermometers, adult and child","go",1,60,5],
+  ["Insulated medicine case with temperature logger","go",1,80,5],
+  ["Satellite messenger for places without cell service","go",1,150,5],
+  ["Car box: first-aid supplies, blankets, water, light","car",1,120,3],
+  ["Seat-belt cutter and window breaker, front and rear","car",2,15,8],
+  ["Triangles, vests, small fire extinguisher","car",1,85,6],
+  ["Bedding: waterproof cover and two sheet sets","room",1,120,3],
+  ["Overbed table and exam light","room",1,140,8],
+  ["Folding transport wheelchair","room",1,180,8],
+  ["Bedside commode and shower chair","room",1,120,8],
+  ["Room air purifier, HEPA","room",1,200,6],
+  ["Backup battery for bed, purifier and chargers","room",1,500,8],
+  ["Call button and room monitor","room",1,80,5],
+  ["Two medicine lockboxes and a sharps container","room",1,90,8],
+  ["Smoke/CO alarm and fire extinguisher","room",1,85,7],
+  ["Body scale","room",1,40,8]
+ ],
+ "prescribed_example": {"name":"Inogen Rove 6 portable oxygen concentrator, prescription only","list":2795.00,"src":"https://www.theseniorlist.com/portable-oxygen-concentrator/inogen/rove-6/"},
+ "insurance": {
+  "_src":"KFF 2026 Employer Health Benefits Survey, https://www.kff.org/private-insurance/workers-now-pay-7471-on-average-annually-for-family-health-coverage-up-9-or-621-from-2025-benchmark-employer-health-benefits-survey-finds/",
+  "employer_share_paid": 7471, "full_premium": 28303},
+ "dpc": {
+  "_src":"adult: https://www.medicaleconomics.com/view/five-surprising-findings-about-the-state-of-direct-primary-care ; child: midpoint of $20 to $50, https://www.ama-assn.org/medical-residents/transition-resident-attending/pondering-direct-primary-care-10-potential-benefits",
+  "adults":2,"adult_fee":98.46,"children":6,"child_fee":35.00},
+ "deductible": {"_src":"average deductible $1,955 (https://www.fiercehealthcare.com/payers/kff-employer-family-premiums-5-28k-2026); twice that per family is an assumption","per_person":1955,"persons_met":2},
+ "monthly_other": {"Dental, vision and hearing (allowance)":200,"Medicines and restocking (allowance)":100,"Satellite messenger plan (allowance)":15,"Power for the room (allowance)":10},
+ "heat": {"_src":"car: https://news.asu.edu/20180516-discoveries-asu-study-hot-cars-can-hit-deadly-temperatures-within-one-hour ; AED: https://www.documents.philips.com/assets/20170523/5777e26b79a1438b8138a77c014ef7d9.pdf ; medicine: https://allergyasthmanetwork.org/?p=14666",
+  "parked_car_f":116,"aed_standby_max_f":109,"medicine_store_max_f":77}
+}
