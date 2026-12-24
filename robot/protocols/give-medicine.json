@@ -8,7 +8,8 @@
   "signed prescription",
   "allergy list",
   "current medicine list",
-  "swallowing plan"
+  "swallowing plan",
+  "voted care list"
  ],
  "sources": [
   "https://www.ncbi.nlm.nih.gov/books/NBK560654/",
@@ -32,8 +33,25 @@
    "level": 0,
    "do": "Confirm the person two ways, such as full name and date of birth.",
    "next": {
-    "match": "allergy",
+    "match": "listed",
     "no match": "handoff"
+   }
+  },
+  {
+   "id": "listed",
+   "level": 0,
+   "do": "Look up this medicine on the voted care list. A medicine the family buys itself always counts as provide.",
+   "next": {
+    "provide": "allergy",
+    "not provided here": "tell_limit"
+   }
+  },
+  {
+   "id": "tell_limit",
+   "level": 0,
+   "do": "Tell the person, and anyone who speaks for them, that the network does not provide this medicine, that it was decided by vote, how to challenge it, and where else to get it. Never stop a medicine they already take without a safe plan.",
+   "next": {
+    "ok": "handoff"
    }
   },
   {
@@ -80,7 +98,7 @@
   {
    "id": "interest",
    "level": 0,
-   "do": "The person cannot understand or answer (not just asleep). Check that ALL are true: the prescription says it is for someone who cannot agree; their chosen decision-maker has agreed to this medicine; nothing in their past wishes says no; they look calm. Never hide medicine in food.",
+   "do": "The person cannot understand or answer (not just asleep). Check that ALL are true: the prescription says it is for someone who cannot agree; nothing in their past wishes says no; they look calm; and EITHER their chosen decision-maker has agreed, OR a search found nobody to speak for them and a second robot checked the prescription, allergies and likely benefit separately and agrees. Never hide medicine in food.",
    "next": {
     "all true": "start",
     "wishes say no": "declined",

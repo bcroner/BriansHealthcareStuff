@@ -146,6 +146,11 @@ class TestHomeCare(unittest.TestCase):
             for w in ("cost", "price", "afford", "expens", "budget", "society", "social value", "worth"):
                 self.assertNotIn(w, text, p["id"])
 
+    def test_limited_medicine_is_explained_not_given(self):
+        out, _, seen = go(load("give-medicine"), {"listed": "not provided here"})
+        self.assertEqual((out, seen[-1]), ("handoff", "tell_limit"))
+        self.assertNotIn("give", seen)
+
     def test_needs_records(self):
         p = load("give-medicine")
         with self.assertRaises(P.Refused):
