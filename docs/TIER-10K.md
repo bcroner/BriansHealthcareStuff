@@ -1,24 +1,24 @@
-# The $10.0K level, version 0.3
+# The $10.0K level, version 0.5
 
-Three packages, each its own $10,000 purchase: **Room**, **Car** and **Regional jet**. A [Care Bot](CARE-ROBOT.md) does the hands-on work by following written protocols.
+Three packages, each its own $10,000 purchase: **Room**, **Car** and **Regional jet**. [Care Bots](CARE-ROBOT.md) do the hands-on work by following written protocols. The Room package has two, the others have one.
 
-Every package starts with the same go-bag. Buy more than one and you need only one go-bag: all three cost $12,251.21 together.
+Every package starts with the same go-bag. Buy more than one and you need only one go-bag: all three cost $12,467.21 together.
 
 | | Room | Car | Regional jet |
 |---|---|---|---|
 | Core go-bag and classes | $3,427.63 | $3,427.63 | $3,427.63 |
-| Package equipment | $3,454.00 | $1,951.19 | $2,530.00 |
-| Sales tax, 8% assumed | $529.89 | $409.67 | $455.97 |
-| **Upfront total** | $7,411.52 | $5,788.49 | $6,413.60 |
-| **Held for prescribed equipment** | $2,588.48 | $4,211.51 | $3,586.40 |
-| Monthly: employer pays its share | $1,869.75 | $1,857.99 | $1,861.64 |
-| Left under $3,333.33 | $1,463.58 | $1,475.34 | $1,471.69 |
-| Monthly: family pays full premium | $3,605.75 | $3,593.99 | $3,597.64 |
-| Left under $3,333.33 | -$272.42 | -$260.66 | -$264.31 |
+| Package equipment | $3,654.00 | $1,951.19 | $2,530.00 |
+| Sales tax, 8% assumed | $545.89 | $409.67 | $455.97 |
+| **Upfront total** | $7,627.52 | $5,788.49 | $6,413.60 |
+| **Held for prescribed equipment** | $2,372.48 | $4,211.51 | $3,586.40 |
+| Monthly: employer pays its share | $2,375.55 | $1,857.99 | $1,861.64 |
+| Left under $3,333.33 | $957.78 | $1,475.34 | $1,471.69 |
+| Monthly: family pays full premium | $4,111.55 | $3,593.99 | $3,597.64 |
+| Left under $3,333.33 | -$778.22 | -$260.66 | -$264.31 |
 
 Prices were found 2026-12-24. Lines marked "est." below are estimates, not quotes. Everything comes from [`data/tier-10k.json`](../data/tier-10k.json); run `python3 tools/tier.py` after changing it.
 
-**The Care Bot does not exist yet.** The packages are designed to be useful before it arrives, with trained family members doing the hands-on work. **No clinician has reviewed this list.**
+**Care Bots do not exist yet.** The packages are designed to be useful before it arrives, with trained family members doing the hands-on work. **No clinician has reviewed this list.**
 
 ## 1. The packages
 
@@ -57,7 +57,7 @@ Prices were found 2026-12-24. Lines marked "est." below are estimates, not quote
 | Smoke/CO alarm and fire extinguisher | $85.00 est. |
 | Body scale | $40.00 est. |
 | Patient lift with sling, floor type | $700.00 est. |
-| Robot charging corner: circuit check, mat, wall guard | $200.00 est. |
+| Robot charging corners, each: circuit check, mat, wall guard, 2 | $400.00 est. |
 
 **Car package adds**
 
@@ -94,8 +94,9 @@ Recheck two items: the pulse oximeter was shown as unavailable, and the TytoCare
 
 - **Job:** recovery after surgery or illness, long-term care, video visits.
 - **Robot's work:** watch, measure, fetch, clean, remind. Later, move a person using the **patient lift**, never by carrying them.
+- **Why two robots:** [most lifts need two or more helpers](https://fda.gov/media/88149/download). Two also means one can charge while the other keeps watch.
 - **Layout:** bed reachable from both sides, and a clear path to door and bathroom for the wheelchair and the lift.
-- **Power:** the backup battery runs the bed and purifier. The robot gets its own outlet. Anyone who depends on powered equipment needs a plan for a long outage.
+- **Power:** the backup battery runs the bed and purifier. Each robot charges from its own outlet. Anyone who depends on powered equipment needs a plan for a long outage.
 
 ## 3. Car
 
@@ -120,23 +121,23 @@ It buys what a doctor prescribes: epinephrine, a glucose monitor, a CPAP machine
 
 **Monthly, room package**
 
-The other two are within $12 of it. A household with several packages pays for insurance and the robot once.
+The Car and Jet packages cost about $515 less, mostly because they have one robot. A household with several packages pays for insurance once and can share the Room package's two robots.
 
 | | Employer pays its share | Family pays full premium |
 |---|---|---|
 | Health insurance, average family plan | $622.58 | $2,358.58 |
-| Care Bot lease (price anchor) | $499.00 | $499.00 |
+| Care Bot lease, 2 (price anchor) | $998.00 | $998.00 |
 | Saving toward deductibles | $325.83 | $325.83 |
 | Dental, vision and hearing (allowance) | $200.00 | $200.00 |
 | Medicines and restocking (allowance) | $100.00 | $100.00 |
-| Power for the room and robot (allowance) | $15.00 | $15.00 |
-| Replacement reserve | $107.33 | $107.33 |
-| Total | $1,869.75 | $3,605.75 |
-| Left under the ceiling | $1,463.58 | -$272.42 |
+| Power for the room and two robots (allowance) | $20.00 | $20.00 |
+| Replacement reserve | $109.13 | $109.13 |
+| Total | $2,375.55 | $4,111.55 |
+| Left under the ceiling | $957.78 | -$778.22 |
 
-- **Health insurance counts toward the one third.** A family with an employer's share fits easily. A family paying the whole [average premium](https://www.kff.org/private-insurance/workers-now-pay-7471-on-average-annually-for-family-health-coverage-up-9-or-621-from-2025-benchmark-employer-health-benefits-survey-finds/) is $272.42 over. Its premium would have to be $2,086.16 a month or less.
+- **Health insurance counts toward the one third.** A family with an employer's share fits easily. A family paying the whole [average premium](https://www.kff.org/private-insurance/workers-now-pay-7471-on-average-annually-for-family-health-coverage-up-9-or-621-from-2025-benchmark-employer-health-benefits-survey-finds/) is $778.22 over. Its premium would have to be about $1,580 a month or less.
 - **No clinic membership.** Robots take the hand-offs, so the earlier $406.92 a month for a human doctor's practice is gone. Until those robots exist, a family needs its own doctor.
-- **The robot figure is only an anchor:** the [$499 a month lease](https://www.eweek.com/news/how-much-does-a-humanoid-robot-cost/) of a home chore robot. A robot cleared for care will probably cost more.
+- **The robot figure is only an anchor:** the [$499 a month lease each](https://www.eweek.com/news/how-much-does-a-humanoid-robot-cost/) of a home chore robot. A robot cleared for care will probably cost more.
 - **Deductibles** assume two people each reach the [$1,955 average](https://www.fiercehealthcare.com/payers/kff-employer-family-premiums-5-28k-2026).
 
 ## 7. Safety rules

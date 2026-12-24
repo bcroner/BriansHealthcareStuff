@@ -1,6 +1,6 @@
 {
  "tier": "$10.0K",
- "revision": "0.3",
+ "revision": "0.5",
  "priced_on": "2026-12-24",
  "ceiling_usd": 10000,
  "monthly_fraction": 0.3333333333,
@@ -228,20 +228,21 @@
      10
     ],
     [
-     "Robot charging corner: circuit check, mat, wall guard",
-     1,
+     "Robot charging corners, each: circuit check, mat, wall guard",
+     2,
      200,
      10
     ]
    ],
    "monthly_other": {
-    "Power for the room and robot (allowance)": 15
+    "Power for the room and two robots (allowance)": 20
    },
    "prescribed_example": {
     "name": "Inogen At Home stationary oxygen concentrator",
     "list": 1703.0,
     "src": "https://www.theseniorlist.com/portable-oxygen-concentrator/inogen/"
-   }
+   },
+   "robots": 2
   },
   "car": {
    "title": "Car",
@@ -320,7 +321,8 @@
     "name": "Inogen Rove 6 portable oxygen concentrator",
     "list": 2795.0,
     "src": "https://www.theseniorlist.com/portable-oxygen-concentrator/inogen/rove-6/"
-   }
+   },
+   "robots": 1
   },
   "jet": {
    "title": "Regional jet",
@@ -388,7 +390,8 @@
     "name": "Inogen Rove 6 portable oxygen concentrator",
     "list": 2795.0,
     "src": "https://www.theseniorlist.com/portable-oxygen-concentrator/inogen/rove-6/"
-   }
+   },
+   "robots": 1
   }
  },
  "robot": {

@@ -33,7 +33,7 @@ def reserve(d, packages):
 
 def monthly(d, package, premium="employer_share_paid"):
     r = {"Health insurance, average family plan": d["insurance"][premium] / 12,
-         "Care Bot lease (price anchor)": d["robot"]["monthly"],
+         f"Care Bot lease, {d['packages'][package]['robots']} (price anchor)": d["robot"]["monthly"] * d["packages"][package]["robots"],
          "Saving toward deductibles": d["deductible"]["per_person"] * d["deductible"]["persons_met"] / 12,
          **d["monthly_all"], **d["packages"][package]["monthly_other"], "Replacement reserve": reserve(d, [package])}
     r["Total"] = sum(r.values())

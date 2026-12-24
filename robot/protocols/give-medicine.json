@@ -72,9 +72,30 @@
    "next": {
     "yes": "start",
     "no": "declined",
-    "emergency signs": "emergency"
+    "emergency signs": "emergency",
+    "cannot answer": "interest"
    },
    "consent": true
+  },
+  {
+   "id": "interest",
+   "level": 0,
+   "do": "The person cannot understand or answer (not just asleep). Check that ALL are true: the prescription says it is for someone who cannot agree; their chosen decision-maker has agreed to this medicine; nothing in their past wishes says no; they look calm. Never hide medicine in food.",
+   "next": {
+    "all true": "start",
+    "wishes say no": "declined",
+    "upset or pulls away": "later",
+    "anything unclear": "handoff"
+   }
+  },
+  {
+   "id": "later",
+   "level": 0,
+   "do": "Back off at once. Do not hold, block or argue. Offer something calming, and try later in a different way. Record it.",
+   "next": {
+    "ok": "declined",
+    "already put off twice": "handoff"
+   }
   },
   {
    "id": "start",

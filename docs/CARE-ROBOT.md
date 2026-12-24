@@ -1,4 +1,4 @@
-# The Care Bot, version 0.4
+# The Care Bot, version 0.5
 
 **The owner's design decision:** all care, at every price level, is done by AGI robots that follow specific written instructions, the same ones human nurses and doctors must follow. No human clinicians are in the chain of care.
 
@@ -24,7 +24,7 @@ The evidence cuts both ways:
 - **For robots:** doctors in the same area [differ widely in how often they give appropriate care](https://news.harvard.edu/study-finds-significant/), even where clear guidelines have existed for years. A robot would be consistent.
 - **Against protocol-only care:** guidelines are mostly written for one disease at a time. Family doctors report they [fit poorly when a patient has several](https://pmc.ncbi.nlm.nih.gov/articles/PMC4636666), and that they adjust for the person.
 
-So the runner has one fixed rule: **anything the protocol does not list ends in a hand-off.** That includes an unexpected answer, a failed action, or a dead sensor. If the patient says no, the task ends.
+So the runner has one fixed rule: **anything the protocol does not list ends in a hand-off.** That includes an unexpected answer, a failed action, or a dead sensor. If the patient says no, the task ends. If they cannot answer, a [best-interest check](DECISIONS.md) decides.
 
 ### The hand-off chain is all robots
 

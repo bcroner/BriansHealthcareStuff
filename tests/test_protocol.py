@@ -94,7 +94,7 @@ class TestHomeCare(unittest.TestCase):
                     if t in by and t not in paths:
                         paths[t] = {**paths[i], i: r}; todo.append(t)
             for s in p["steps"]:
-                for r in [*s["next"], "unlisted", "stop"]:
+                for r in [*s["next"], "unlisted", "stop", "pulls away"]:
                     seen = []
                     base = script(p, {**paths[s["id"]], s["id"]: r}, seen)
                     out, log = P.run(p, base, 4, simulation=True, max_steps=60, have=p["needs"])
@@ -104,7 +104,7 @@ class TestHomeCare(unittest.TestCase):
                     self.assertEqual("call_911" in seen, out == "emergency")
                     if r == "unlisted":
                         self.assertEqual(out, "handoff")
-                    if r == "stop":
+                    if r in ("stop", "pulls away"):
                         self.assertEqual(out, "declined")
         self.assertGreater(n, 300)
 
@@ -123,6 +123,28 @@ class TestHomeCare(unittest.TestCase):
             out, who, _ = P.run_chain(p, [("a", 4, script(p, answers, first)), ("b", 4, script(p, {}, second))], simulation=True, have=p["needs"])
             self.assertEqual((out, who, second), ("declined", "a", []))
         self.assertEqual(first[-1], "make_safe")
+
+    def test_people_who_cannot_answer(self):
+        for p in every():
+            if not any(s.get("consent") for s in p["steps"]):
+                continue
+            n = {"ask": "cannot answer", "more": "no"}
+            self.assertEqual(go(p, n)[0], "done", p["id"])
+            for r, want in (("wishes say no", "declined"), ("upset or pulls away", "declined"), ("anything unclear", "handoff")):
+                out, _, seen = go(p, {**n, "interest": r})
+                self.assertEqual(out, want)
+                self.assertNotIn("make_safe", seen)  # nobody was touched
+
+    def test_best_interest_check_cannot_be_removed(self):
+        p = load("bed-bath")
+        next(s for s in p["steps"] if s["id"] == "ask")["next"]["cannot answer"] = "room"
+        self.assertTrue(any("best-interest" in b for b in P.validate(p)))
+
+    def test_cost_is_never_a_bedside_question(self):
+        for p in every():
+            text = json.dumps([p["steps"], p.get("make_safe"), p.get("needs")]).lower()
+            for w in ("cost", "price", "afford", "expens", "budget", "society", "social value", "worth"):
+                self.assertNotIn(w, text, p["id"])
 
     def test_needs_records(self):
         p = load("give-medicine")

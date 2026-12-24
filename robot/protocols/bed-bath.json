@@ -19,9 +19,30 @@
    "next": {
     "yes": "room",
     "no": "declined",
-    "emergency signs": "emergency"
+    "emergency signs": "emergency",
+    "cannot answer": "interest"
    },
    "consent": true
+  },
+  {
+   "id": "interest",
+   "level": 0,
+   "do": "The person cannot understand or answer (not just asleep). Check that ALL are true: it is in the care plan; it helps their health or comfort today; nothing in their past wishes or their chosen decision-maker's instructions says no; this is the gentlest way to do it; they look calm.",
+   "next": {
+    "all true": "room",
+    "wishes say no": "declined",
+    "upset or pulls away": "later",
+    "anything unclear": "handoff"
+   }
+  },
+  {
+   "id": "later",
+   "level": 0,
+   "do": "Back off at once. Do not hold, block or argue. Offer something calming, and try later in a different way. Record it.",
+   "next": {
+    "ok": "declined",
+    "already put off twice": "handoff"
+   }
   },
   {
    "id": "room",

@@ -6,7 +6,7 @@ The robot may only do what a step says. An answer the protocol does not list, a 
 sensor ends in a hand-off to the next robot. How a run can end:
 
   done       finished
-  declined   the person said no or stop; this is respected, not passed to another robot
+  declined   the person said no or stop, or pulled away; this is respected, not passed to another robot
   handoff    this robot cannot continue
   emergency  911 is called at once, without trying other robots first
 
@@ -15,6 +15,8 @@ A protocol without a named reviewer runs in simulation only.
 """
 import json, sys
 
+# Pulling away counts as "stop", because some people cannot say it.
+STOPS = ("stop", "pulls away")
 ENDS = {"done", "declined", "handoff", "emergency"}
 CALL = {"id": "call_911", "level": 0, "do": "Call 911 on speaker, sound the alarm for anyone nearby, and follow the dispatcher."}
 
@@ -51,8 +53,14 @@ def validate(p):
                 if not by[i].get("consent"):
                     todo += by[i]["next"].values()
         for s in p["steps"]:
-            if s.get("consent") and s["next"].get("no") != "declined":
+            if not s.get("consent"):
+                continue
+            if s["next"].get("no") != "declined":
                 bad.append(f"{s['id']}: 'no' must end in declined")
+            if "cannot answer" in s["next"]:
+                t = by.get(s["next"]["cannot answer"], {"next": {}})["next"]
+                if t.get("wishes say no") != "declined" or t.get("all true") != s["next"]["yes"]:
+                    bad.append(f"{s['id']}: 'cannot answer' must lead to a best-interest check")
     seen, todo = set(), [ids[0]]
     while todo:
         i = todo.pop()
@@ -93,7 +101,7 @@ def run(p, act, permitted_level, simulation=False, max_steps=200, start=None, ha
             note(cur, "above permitted level", "handoff"); break
         touched = touched or s["level"] >= 2
         result = do(s)
-        to = s["next"].get(result, "declined" if result == "stop" else "handoff")
+        to = s["next"].get(result, "declined" if result in STOPS else "handoff")
         note(cur, result, to)
         if to in ENDS:
             end = to; break
