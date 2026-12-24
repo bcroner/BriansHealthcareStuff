@@ -1,25 +1,29 @@
 # BriansHealthcareStuff
 
-Healthcare at five price levels, from a kit that rides in a car to a national research hospital.
+Healthcare at five price levels, from a kit that rides in a car to a national research hospital. Care is done by AGI robots that follow the same written protocols human nurses and doctors follow.
 
-$10.0K: Entry-level. Automobile, single bedroom, smaller regional jet.
+Monthly expenses are up to 1/3 of the upfront price.
+
+$10.0K: Entry-level. Three packages: one for a room, one for a car, one for a smaller regional jet.
 
 $1.00M: An entire house, or a transoceanic jet.
 
-$100.M: Healthcare clinic, or a doctor's private practice.
+$100.M: Network of healthcare clinics or doctors' private practices.
 
-$10.0B: Regional hospital.
+$10.0B: Network of regional hospitals.
 
-$1.00T: Giant VA hospital, the hospital the US President goes to (Walter Reed), a research hospital, or an institute like the Broad Institute or Scripps Research.
+$1.00T: Network at the scale of a giant VA hospital, the hospital the US President goes to (Walter Reed), a research hospital, or an institute like the Broad Institute or Scripps Research.
 
 ## Specification
 
-Version 0.1, draft:
+Version 0.2, draft:
 
 - [docs/SPEC.md](docs/SPEC.md): all five price levels
-- [docs/TIER-10K.md](docs/TIER-10K.md): the $10.0K level in detail
+- [docs/TIER-10K.md](docs/TIER-10K.md): the three $10.0K packages in detail
+- [docs/CARE-ROBOT.md](docs/CARE-ROBOT.md): the robots, what they may do, and when they hand off
+- `robot/`: protocol runner and two sample protocols, for simulation only
 - `data/tier-10k.json`: every price and assumption. Check it with `python3 tools/tier.py`
 
-**In an emergency, call 911 or your local emergency number first.** Nothing here is medical advice, and no clinician has reviewed it yet.
+**In an emergency, call 911 or your local emergency number first.** Nothing here is medical advice, and no clinician has reviewed it yet. The care robot does not exist yet.
 
 Licensed AGPL-3.0-or-later.
