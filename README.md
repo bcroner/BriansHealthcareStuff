@@ -16,12 +16,13 @@ $1.00T: Network at the scale of a giant VA hospital, the hospital the US Preside
 
 ## Specification
 
-Version 0.3, draft:
+Version 0.4, draft:
 
 - [docs/SPEC.md](docs/SPEC.md): all five price levels
 - [docs/TIER-10K.md](docs/TIER-10K.md): the three $10.0K packages in detail
 - [docs/CARE-ROBOT.md](docs/CARE-ROBOT.md): the robots, what they may do, and when they hand off
-- `robot/`: protocol runner and two sample protocols, for simulation only
+- [docs/PROTOCOLS.md](docs/PROTOCOLS.md): ten home-care protocols, drafts for review
+- `robot/`: the protocols as data, and the program that runs them, for simulation only
 - `data/tier-10k.json`: every price and assumption. Check it with `python3 tools/tier.py`
 
 **In an emergency, call 911 or your local emergency number first.** Nothing here is medical advice, and no clinician has reviewed it yet. The care robot does not exist yet.

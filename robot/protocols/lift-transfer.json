@@ -1,0 +1,120 @@
+{
+ "id": "LIFT-TRANSFER",
+ "version": "0.1",
+ "title": "Move from bed to chair with the patient lift",
+ "scope": "Adults whose care plan says to use this lift. The robot never carries a person itself.",
+ "reviewed_by": null,
+ "needs": [
+  "lift plan: sling, weight, number of helpers"
+ ],
+ "sources": [
+  "https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/patient-lifts",
+  "https://fda.gov/media/88149/download"
+ ],
+ "make_safe": "Lower the person slowly to the nearest safe surface: bed first, then chair, and the floor only if nothing else is in reach. Never leave anyone hanging in the sling. Stay with them.",
+ "steps": [
+  {
+   "id": "helpers",
+   "level": 0,
+   "do": "Most lifts need two or more helpers. Are all the helpers in the lift plan here?",
+   "next": {
+    "yes": "equipment",
+    "no": "handoff"
+   }
+  },
+  {
+   "id": "equipment",
+   "level": 1,
+   "do": "Check that the sling is the one approved for this lift, the weight is within both limits, the battery is charged, and nothing is frayed, cracked or loose.",
+   "next": {
+    "ok": "room",
+    "any fault": "handoff"
+   }
+  },
+  {
+   "id": "room",
+   "level": 1,
+   "do": "Clear the path. Lock the wheels of the bed and the chair.",
+   "next": {
+    "ok": "ask"
+   }
+  },
+  {
+   "id": "ask",
+   "level": 0,
+   "do": "Say who you are and what you want to do: move them to the chair with the lift. Ask if that is all right, and wait for an answer.",
+   "next": {
+    "yes": "calm",
+    "no": "declined",
+    "emergency signs": "emergency"
+   },
+   "consent": true
+  },
+  {
+   "id": "calm",
+   "level": 0,
+   "do": "Is the person calm, free of new pain, and holding still?",
+   "next": {
+    "yes": "sling",
+    "no": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "sling",
+   "level": 2,
+   "do": "Roll the person gently and place the sling. Support the head if the plan says so. Arms go inside the straps.",
+   "next": {
+    "ok": "attach",
+    "new pain": "handoff"
+   }
+  },
+  {
+   "id": "attach",
+   "level": 2,
+   "do": "Open the lift's legs fully. Attach every strap. Check each clip and hook.",
+   "next": {
+    "all secure": "test",
+    "not secure": "handoff"
+   }
+  },
+  {
+   "id": "test",
+   "level": 2,
+   "do": "Raise the person about 2 inches above the bed. Stop. Check straps, balance and comfort.",
+   "next": {
+    "good": "move",
+    "not balanced": "handoff",
+    "new pain": "handoff"
+   }
+  },
+  {
+   "id": "move",
+   "level": 2,
+   "do": "Move slowly to the chair, with a helper steadying the person.",
+   "next": {
+    "over the chair": "lower",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "lower",
+   "level": 2,
+   "do": "Lower slowly until the chair holds the full weight. Detach the straps.",
+   "next": {
+    "seated": "settle",
+    "not seated safely": "handoff"
+   }
+  },
+  {
+   "id": "settle",
+   "level": 2,
+   "do": "Check posture, skin and comfort. Put the call button in reach.",
+   "next": {
+    "comfortable": "done",
+    "new pain or red skin": "handoff",
+    "emergency signs": "emergency"
+   }
+  }
+ ]
+}

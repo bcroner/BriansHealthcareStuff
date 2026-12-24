@@ -1,0 +1,106 @@
+{
+ "id": "DRESSING",
+ "version": "0.1",
+ "title": "Change a dressing on a closed wound",
+ "scope": "Adults, closed surgical wounds only. No open wounds, drains, burns or packing.",
+ "reviewed_by": null,
+ "needs": [
+  "wound plan: how often, which supplies",
+  "allergy list"
+ ],
+ "sources": [
+  "https://medlineplus.gov/ency/patientinstructions/000738.htm",
+  "https://medlineplus.gov/ency/article/007645.htm"
+ ],
+ "make_safe": "Cover the wound with clean gauze. If it is bleeding, keep pressing.",
+ "steps": [
+  {
+   "id": "supplies",
+   "level": 1,
+   "do": "Check that the change is due, and that every supply matches the wound plan and allergy list and is sealed and in date.",
+   "next": {
+    "ok": "ask",
+    "not due": "done",
+    "does not match": "handoff"
+   }
+  },
+  {
+   "id": "ask",
+   "level": 0,
+   "do": "Say who you are and what you want to do: change the dressing. Ask if that is all right, and wait for an answer.",
+   "next": {
+    "yes": "clean",
+    "no": "declined",
+    "emergency signs": "emergency"
+   },
+   "consent": true
+  },
+  {
+   "id": "clean",
+   "level": 1,
+   "do": "Clean and disinfect hands and forearms. Put on fresh gloves.",
+   "next": {
+    "ok": "remove"
+   }
+  },
+  {
+   "id": "remove",
+   "level": 2,
+   "do": "Loosen the tape and lift the old dressing slowly. If it sticks, follow the wound plan. Never pull.",
+   "next": {
+    "off": "look",
+    "stuck": "handoff",
+    "heavy bleeding": "press"
+   }
+  },
+  {
+   "id": "press",
+   "level": 2,
+   "do": "Press firmly on the wound with clean gauze. Do not lift it to look.",
+   "next": {
+    "holding": "emergency"
+   }
+  },
+  {
+   "id": "look",
+   "level": 1,
+   "do": "Compare the wound with yesterday's picture. Look for redness, swelling, heat, pus, bad smell, or an edge that has opened.",
+   "next": {
+    "same or better": "gloves",
+    "any of these": "cover_report"
+   }
+  },
+  {
+   "id": "gloves",
+   "level": 1,
+   "do": "Throw away the old dressing and gloves in a sealed bag. Clean hands. Put on fresh gloves.",
+   "next": {
+    "ok": "dress"
+   }
+  },
+  {
+   "id": "dress",
+   "level": 2,
+   "do": "Clean only as the wound plan says. Pat dry. Place the new dressing without touching the side that faces the wound.",
+   "next": {
+    "ok": "record"
+   }
+  },
+  {
+   "id": "record",
+   "level": 0,
+   "do": "Record the time and what the wound looked like. Save a picture only if the person agrees.",
+   "next": {
+    "ok": "done"
+   }
+  },
+  {
+   "id": "cover_report",
+   "level": 2,
+   "do": "Cover the wound with a clean dressing. Take the person's temperature. Record what you saw.",
+   "next": {
+    "ok": "handoff"
+   }
+  }
+ ]
+}

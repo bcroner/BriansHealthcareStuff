@@ -1,0 +1,98 @@
+{
+ "id": "AFTER-FALL",
+ "version": "0.1",
+ "title": "After a fall",
+ "scope": "Adults who are awake. Anyone who does not respond needs the UNRESPONSIVE protocol.",
+ "reviewed_by": null,
+ "needs": [
+  "current medicine list"
+ ],
+ "sources": [
+  "https://www.nhs.uk/conditions/Falls",
+  "https://parachute.ca/wp-content/uploads/2026/01/Tool_How-to-help-if-a-fall-happens-CGFP2026-UA.pdf"
+ ],
+ "steps": [
+  {
+   "id": "still",
+   "level": 0,
+   "do": "Ask them to stay still. Do not lift or move them. Look for chest pain, trouble breathing, a drooping face, sudden weakness, trouble speaking, heavy bleeding, fainting, or not waking.",
+   "next": {
+    "awake and talking": "injury",
+    "no response": "emergency",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "injury",
+   "level": 0,
+   "do": "Ask what hurts. Ask whether they hit their head, and whether the back, neck or hip hurts. Look for bleeding or a limb at an odd angle.",
+   "next": {
+    "no injury": "thinner",
+    "any of these": "emergency"
+   }
+  },
+  {
+   "id": "thinner",
+   "level": 0,
+   "do": "Did they hit their head, or are they unsure, and does the medicine list include a blood thinner?",
+   "next": {
+    "no": "why",
+    "yes": "emergency"
+   }
+  },
+  {
+   "id": "why",
+   "level": 0,
+   "do": "Ask what happened just before. Did they black out or feel dizzy?",
+   "next": {
+    "tripped or slipped": "can_rise",
+    "blacked out or dizzy": "emergency",
+    "does not remember": "emergency"
+   }
+  },
+  {
+   "id": "can_rise",
+   "level": 0,
+   "do": "Ask if they feel able to get up on their own.",
+   "next": {
+    "yes": "chair",
+    "no": "emergency"
+   }
+  },
+  {
+   "id": "chair",
+   "level": 1,
+   "do": "Bring a sturdy chair and hold it steady.",
+   "next": {
+    "ok": "coach"
+   }
+  },
+  {
+   "id": "coach",
+   "level": 0,
+   "do": "Talk them through it: roll to the side, up onto hands and knees, hands on the chair seat, one foot forward, then push up and sit. They do the work. Do not pull.",
+   "next": {
+    "seated": "rest",
+    "cannot": "emergency",
+    "new pain": "emergency"
+   }
+  },
+  {
+   "id": "rest",
+   "level": 0,
+   "do": "Have them sit for a few minutes. Check again for pain, dizziness and confusion.",
+   "next": {
+    "feels normal": "tell",
+    "anything new": "emergency"
+   }
+  },
+  {
+   "id": "tell",
+   "level": 0,
+   "do": "Record the fall and its cause. Check on them often for the next 24 hours, because some injuries show late.",
+   "next": {
+    "ok": "handoff"
+   }
+  }
+ ]
+}

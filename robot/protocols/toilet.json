@@ -1,0 +1,119 @@
+{
+ "id": "TOILET",
+ "version": "0.1",
+ "title": "Help using the toilet or commode",
+ "scope": "Adults who can stand with help. Anyone who cannot stand needs the lift.",
+ "reviewed_by": null,
+ "needs": [
+  "mobility plan"
+ ],
+ "sources": [
+  "https://www.fda.gov/medical-devices/bed-rail-safety/safety-concerns-about-bed-rails",
+  "https://medlineplus.gov/ency/patientinstructions/000427.htm"
+ ],
+ "make_safe": "Help the person sit on the nearest stable seat. If they are already going down, guide them slowly to the floor and protect the head. Stay with them.",
+ "steps": [
+  {
+   "id": "ask",
+   "level": 0,
+   "do": "Ask privately if they need the toilet, and whether they want help.",
+   "next": {
+    "yes": "path",
+    "no": "declined",
+    "emergency signs": "emergency"
+   },
+   "consent": true
+  },
+  {
+   "id": "path",
+   "level": 1,
+   "do": "Light the way, clear the floor, bring non-slip shoes and the walking aid. Lock the commode wheels.",
+   "next": {
+    "ok": "sit"
+   }
+  },
+  {
+   "id": "sit",
+   "level": 2,
+   "do": "Help them sit on the edge of the bed. Wait 1 minute.",
+   "next": {
+    "steady": "stand",
+    "dizzy": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "stand",
+   "level": 2,
+   "do": "Steady them as they stand. They do the work. Do not pull on the arms.",
+   "next": {
+    "standing": "walk",
+    "cannot stand": "handoff",
+    "dizzy": "handoff"
+   }
+  },
+  {
+   "id": "walk",
+   "level": 2,
+   "do": "Walk beside them on their weaker side to the toilet, and steady them as they sit.",
+   "next": {
+    "seated": "private",
+    "unsteady": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "private",
+   "level": 0,
+   "do": "Turn the camera away and step outside if the plan says it is safe. Stay in hearing range.",
+   "next": {
+    "finished": "clean",
+    "calls for help": "clean",
+    "no answer": "emergency"
+   }
+  },
+  {
+   "id": "clean",
+   "level": 1,
+   "do": "Clean and disinfect hands and forearms. Put on fresh gloves.",
+   "next": {
+    "ok": "wipe"
+   }
+  },
+  {
+   "id": "wipe",
+   "level": 2,
+   "do": "Help only with what they ask for. Wipe front to back. Help them wash their hands.",
+   "next": {
+    "ok": "look"
+   }
+  },
+  {
+   "id": "look",
+   "level": 0,
+   "do": "Was there blood, black stool, or pain, or something else new?",
+   "next": {
+    "nothing new": "back",
+    "something new": "back_report"
+   }
+  },
+  {
+   "id": "back",
+   "level": 2,
+   "do": "Help them back. Put the call button in reach.",
+   "next": {
+    "settled": "done",
+    "unsteady": "handoff"
+   }
+  },
+  {
+   "id": "back_report",
+   "level": 2,
+   "do": "Help them back. Put the call button in reach. Record what was new.",
+   "next": {
+    "settled": "handoff",
+    "unsteady": "handoff"
+   }
+  }
+ ]
+}

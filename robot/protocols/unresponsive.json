@@ -1,8 +1,52 @@
-{"id":"UNRESPONSIVE","version":"0.1","title":"Someone is found unresponsive","reviewed_by":null,
- "steps":[
-  {"id":"speak","level":0,"do":"Speak loudly to the person. Do they respond?","next":{"responds":"handoff","no response":"call"}},
-  {"id":"call","level":0,"do":"Call 911 on speaker. Sound the alarm for every person nearby.","next":{"connected":"aed","no answer":"call_other"}},
-  {"id":"call_other","level":0,"do":"Send the satellite emergency message.","next":{"sent":"aed"}},
-  {"id":"aed","level":1,"do":"Bring the AED to the person's side and open it.","next":{"delivered":"guide"}},
-  {"id":"guide","level":0,"do":"Hand control to the 911 dispatcher and the AED's voice. Hold the light and repeat their instructions to the person helping, until responders take over.","next":{"responders arrived":"done"}}
- ]}
+{
+ "id": "UNRESPONSIVE",
+ "version": "0.1",
+ "title": "Someone is found unresponsive",
+ "reviewed_by": null,
+ "steps": [
+  {
+   "id": "speak",
+   "level": 0,
+   "do": "Speak loudly to the person. Do they respond?",
+   "next": {
+    "responds": "handoff",
+    "no response": "call"
+   }
+  },
+  {
+   "id": "call",
+   "level": 0,
+   "do": "Call 911 on speaker. Sound the alarm for every person nearby.",
+   "next": {
+    "connected": "aed",
+    "no answer": "call_other"
+   }
+  },
+  {
+   "id": "call_other",
+   "level": 0,
+   "do": "Send the satellite emergency message.",
+   "next": {
+    "sent": "aed"
+   }
+  },
+  {
+   "id": "aed",
+   "level": 1,
+   "do": "Bring the AED to the person's side and open it.",
+   "next": {
+    "delivered": "guide"
+   }
+  },
+  {
+   "id": "guide",
+   "level": 0,
+   "do": "Hand control to the 911 dispatcher and the AED's voice. Hold the light and repeat their instructions to the person helping, until responders take over.",
+   "next": {
+    "responders arrived": "done"
+   }
+  }
+ ],
+ "needs": [],
+ "level": 0
+}

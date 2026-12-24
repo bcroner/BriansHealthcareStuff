@@ -1,4 +1,4 @@
-# BriansHealthcareStuff specification, version 0.3
+# BriansHealthcareStuff specification, version 0.4
 
 **Status: draft.** The $10.0K level is worked out in [TIER-10K.md](TIER-10K.md), and the robots that do the care in [CARE-ROBOT.md](CARE-ROBOT.md). The other four are outlines.
 
@@ -26,7 +26,7 @@ The first two are the owner's decisions. The rest are **[proposed]**.
 | Monthly ceiling | One third of upfront, **including health insurance**. |
 | Hand-off | Every level knows when to pass a patient up, and how. A level that cannot hand off is not finished. |
 | One record | The patient owns a record that moves with them, in the FHIR standard format. |
-| Robot-to-robot hand-off | When the protocol runs out, the robot stops safely and hands off to a more capable robot, up through the levels. If none can continue, it calls emergency services. |
+| Robot-to-robot hand-off | When the protocol runs out, the robot stops safely and hands off to a more capable robot, up through the levels. Emergency signs go straight to 911. |
 | Robot level | No robot does a task on patients until tests show it is at least as safe as a good human at that task. |
 | Cleared devices | Anything that diagnoses or treats is FDA-cleared or approved. The project's own designs start with things that are not medical devices, such as bags, mounts and furniture. |
 | Emergency care first | Nobody is refused emergency care over payment. |
@@ -85,10 +85,10 @@ $1.00T is also about six years of [all VA medical care at the 2026 level, $167.7
 
 Walter Reed, the VA, the Broad Institute, Scripps Research and all product makers are reference points for quality and scale. None is connected with this project.
 
-## 9. Road to version 0.3
+## 9. Road to version 0.5
 
 1. Have a doctor, a paramedic, a nurse and a pharmacist review the three $10.0K packages.
-2. Get the first robot protocol, `kit-check`, reviewed and run it on a real robot.
+2. Get `kit-check` and the [ten home-care protocols](PROTOCOLS.md) reviewed, and run `kit-check` on a real robot.
 3. Write the hand-off sheet: one page that goes with the patient from robot to robot, or to an ambulance.
 4. Set a cost per site for levels 3 and 4.
 5. Flesh out the $1.00M level.

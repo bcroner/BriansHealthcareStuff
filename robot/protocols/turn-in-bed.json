@@ -1,0 +1,89 @@
+{
+ "id": "TURN-IN-BED",
+ "version": "0.1",
+ "title": "Turn someone in bed",
+ "scope": "Adults who cannot turn themselves. The care plan sets how often.",
+ "reviewed_by": null,
+ "needs": [
+  "turning plan: how often, which positions"
+ ],
+ "sources": [
+  "https://medlineplus.gov/ency/patientinstructions/000426.htm",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4552218"
+ ],
+ "make_safe": "Settle the person on their back or side, supported by pillows, with a clear airway. Lower the bed and stay until they are comfortable.",
+ "steps": [
+  {
+   "id": "due",
+   "level": 0,
+   "do": "Is a turn due under the plan?",
+   "next": {
+    "yes": "ask",
+    "no": "done"
+   }
+  },
+  {
+   "id": "ask",
+   "level": 0,
+   "do": "Say who you are and what you want to do: help them turn to the next position in the plan. Ask if that is all right, and wait for an answer.",
+   "next": {
+    "yes": "prepare",
+    "no": "declined",
+    "emergency signs": "emergency"
+   },
+   "consent": true
+  },
+  {
+   "id": "prepare",
+   "level": 1,
+   "do": "Lock the bed, raise it to working height, lay it flat if the plan allows, and move tubes and lines clear.",
+   "next": {
+    "ok": "turn",
+    "a tube or line is in the way": "handoff"
+   }
+  },
+  {
+   "id": "turn",
+   "level": 2,
+   "do": "Roll the person as one unit with the turning sheet, hands at shoulder and hip. Never drag the skin or pull an arm.",
+   "next": {
+    "turned": "support",
+    "new pain": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "support",
+   "level": 2,
+   "do": "Place pillows behind the back, between the knees, and to keep the heels off the bed. Check that no tube is pinched and the mouth and nose are clear.",
+   "next": {
+    "ok": "skin"
+   }
+  },
+  {
+   "id": "skin",
+   "level": 2,
+   "do": "Look at the skin that was underneath: heels, hips, tailbone, elbows, shoulders.",
+   "next": {
+    "clear": "finish",
+    "redness, sore or broken skin": "finish_report"
+   }
+  },
+  {
+   "id": "finish",
+   "level": 1,
+   "do": "Lower the bed. Put the call button in reach. Record the time and position.",
+   "next": {
+    "ok": "done"
+   }
+  },
+  {
+   "id": "finish_report",
+   "level": 1,
+   "do": "Keep weight off that area. Lower the bed. Put the call button in reach. Record the time, position, and what the skin looks like.",
+   "next": {
+    "ok": "handoff"
+   }
+  }
+ ]
+}

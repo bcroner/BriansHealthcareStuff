@@ -1,0 +1,123 @@
+{
+ "id": "BED-BATH",
+ "version": "0.1",
+ "title": "Wash someone in bed",
+ "scope": "Adults who cannot get to a bath or shower.",
+ "reviewed_by": null,
+ "needs": [
+  "skin and mobility plan"
+ ],
+ "sources": [
+  "https://medlineplus.gov/ency/patientinstructions/000427.htm"
+ ],
+ "make_safe": "Dry and cover the person, settle them safely in the middle of the bed, and move the water away.",
+ "steps": [
+  {
+   "id": "ask",
+   "level": 0,
+   "do": "Say who you are and what you want to do: help them wash, and which parts they would like to do themselves. Ask if that is all right, and wait for an answer.",
+   "next": {
+    "yes": "room",
+    "no": "declined",
+    "emergency signs": "emergency"
+   },
+   "consent": true
+  },
+  {
+   "id": "room",
+   "level": 1,
+   "do": "Close the door and curtains. Turn the camera away from the body and keep only what is needed to work safely. Warm the room. Gather supplies.",
+   "next": {
+    "ok": "water"
+   }
+  },
+  {
+   "id": "water",
+   "level": 1,
+   "do": "Measure the water. It must be 105°F or cooler.",
+   "next": {
+    "105 or cooler": "feel",
+    "hotter": "cool"
+   }
+  },
+  {
+   "id": "cool",
+   "level": 1,
+   "do": "Add cool water, stir, and measure again.",
+   "next": {
+    "105 or cooler": "feel",
+    "hotter": "cool"
+   }
+  },
+  {
+   "id": "feel",
+   "level": 0,
+   "do": "Let the person test the water.",
+   "next": {
+    "comfortable": "clean",
+    "too hot or cold": "cool"
+   }
+  },
+  {
+   "id": "clean",
+   "level": 1,
+   "do": "Clean and disinfect hands and forearms. Put on fresh gloves.",
+   "next": {
+    "ok": "wash"
+   }
+  },
+  {
+   "id": "wash",
+   "level": 2,
+   "do": "Wash, rinse and pat dry one part at a time, face first and then downward. Keep everything else covered.",
+   "next": {
+    "ok": "back",
+    "new pain": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "back",
+   "level": 2,
+   "do": "Roll them gently to the side. Wash and dry the back.",
+   "next": {
+    "ok": "fresh",
+    "new pain": "handoff"
+   }
+  },
+  {
+   "id": "fresh",
+   "level": 2,
+   "do": "Change the water, washcloth and gloves. Wash private areas last, front to back. Offer to let them do this part.",
+   "next": {
+    "ok": "skin",
+    "prefers to skip": "skin"
+   }
+  },
+  {
+   "id": "skin",
+   "level": 2,
+   "do": "Look at skin folds and bony areas while drying.",
+   "next": {
+    "clear": "dress",
+    "redness, sore or broken skin": "dress_report"
+   }
+  },
+  {
+   "id": "dress",
+   "level": 2,
+   "do": "Help them into clean clothes. Change damp sheets. Put the call button in reach.",
+   "next": {
+    "ok": "done"
+   }
+  },
+  {
+   "id": "dress_report",
+   "level": 2,
+   "do": "Help them into clean clothes. Change damp sheets. Put the call button in reach. Record what the skin looks like.",
+   "next": {
+    "ok": "handoff"
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "MEDICINE-REMINDER",
+ "version": "0.1",
+ "title": "Medicine reminder",
+ "scope": "Adults who take their own medicines. The robot does not touch the medicine.",
+ "reviewed_by": null,
+ "needs": [
+  "current medicine list"
+ ],
+ "sources": [
+  "https://www.ncbi.nlm.nih.gov/books/NBK560654/"
+ ],
+ "steps": [
+  {
+   "id": "check",
+   "level": 0,
+   "do": "Read the medicine list. Is a dose due now, and is it still not recorded as taken?",
+   "next": {
+    "due": "remind",
+    "already taken": "done",
+    "list unclear": "handoff"
+   }
+  },
+  {
+   "id": "remind",
+   "level": 0,
+   "do": "Tell the person which medicine is due, and read the label instructions aloud.",
+   "next": {
+    "takes it": "record",
+    "no": "why",
+    "feels unwell": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "why",
+   "level": 0,
+   "do": "Ask why, once, without pressure. Write down the reason. Never hide medicine in food.",
+   "next": {
+    "reason noted": "report",
+    "changed their mind": "record"
+   }
+  },
+  {
+   "id": "record",
+   "level": 0,
+   "do": "Record the medicine, the time, and that the person took it themselves.",
+   "next": {
+    "ok": "done"
+   }
+  },
+  {
+   "id": "report",
+   "level": 0,
+   "do": "Record the dose as not taken. Never suggest a double dose later.",
+   "next": {
+    "ok": "handoff"
+   }
+  }
+ ]
+}

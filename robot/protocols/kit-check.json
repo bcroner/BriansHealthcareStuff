@@ -1,7 +1,45 @@
-{"id":"KIT-CHECK","version":"0.1","title":"Monthly kit check","reviewed_by":null,
- "steps":[
-  {"id":"aed","level":1,"do":"Look at the AED status light and the pad and battery dates.","next":{"ok":"meds","problem":"handoff"}},
-  {"id":"meds","level":1,"do":"Read every medicine's expiry date.","next":{"ok":"temp","problem":"handoff"}},
-  {"id":"temp","level":1,"do":"Read the temperature log since the last check.","next":{"ok":"supplies","problem":"handoff"}},
-  {"id":"supplies","level":1,"do":"Count supplies against the packing list.","next":{"ok":"done","problem":"handoff"}}
- ]}
+{
+ "id": "KIT-CHECK",
+ "version": "0.1",
+ "title": "Monthly kit check",
+ "reviewed_by": null,
+ "steps": [
+  {
+   "id": "aed",
+   "level": 1,
+   "do": "Look at the AED status light and the pad and battery dates.",
+   "next": {
+    "ok": "meds",
+    "problem": "handoff"
+   }
+  },
+  {
+   "id": "meds",
+   "level": 1,
+   "do": "Read every medicine's expiry date.",
+   "next": {
+    "ok": "temp",
+    "problem": "handoff"
+   }
+  },
+  {
+   "id": "temp",
+   "level": 1,
+   "do": "Read the temperature log since the last check.",
+   "next": {
+    "ok": "supplies",
+    "problem": "handoff"
+   }
+  },
+  {
+   "id": "supplies",
+   "level": 1,
+   "do": "Count supplies against the packing list.",
+   "next": {
+    "ok": "done",
+    "problem": "handoff"
+   }
+  }
+ ],
+ "needs": []
+}

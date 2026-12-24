@@ -1,0 +1,104 @@
+{
+ "id": "MEAL",
+ "version": "0.1",
+ "title": "Help with a meal",
+ "scope": "Adults who eat by mouth. No tube feeding.",
+ "reviewed_by": null,
+ "needs": [
+  "swallowing plan",
+  "food allergy list"
+ ],
+ "sources": [
+  "https://medlineplus.gov/ency/patientinstructions/000065.htm",
+  "https://www.mskcc.org/cancer-care/patient-education/how-prevent-aspiration"
+ ],
+ "make_safe": "Stop feeding, keep the person upright, take food and drink out of reach, and stay with them.",
+ "steps": [
+  {
+   "id": "food",
+   "level": 1,
+   "do": "Check the food against the allergy list, the diet and the texture in the swallowing plan. Check that it is not too hot.",
+   "next": {
+    "ok": "awake",
+    "does not match": "handoff"
+   }
+  },
+  {
+   "id": "awake",
+   "level": 0,
+   "do": "Is the person fully awake and able to sit up?",
+   "next": {
+    "yes": "ask",
+    "no": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "ask",
+   "level": 0,
+   "do": "Say who you are and what you want to do: help with the meal. Ask if that is all right, and wait for an answer.",
+   "next": {
+    "yes": "sit",
+    "no": "declined",
+    "emergency signs": "emergency"
+   },
+   "consent": true
+  },
+  {
+   "id": "sit",
+   "level": 2,
+   "do": "Help them sit as upright as possible.",
+   "next": {
+    "upright": "bite",
+    "cannot sit up": "handoff"
+   }
+  },
+  {
+   "id": "bite",
+   "level": 2,
+   "do": "Offer one small bite, less than a teaspoon, or one sip. Let them feed themselves if they can. Do not talk while they chew. Wait until the mouth is empty.",
+   "next": {
+    "swallowed": "more",
+    "coughing or wet voice": "pause",
+    "cannot breathe, speak or cough": "emergency",
+    "had enough": "after"
+   }
+  },
+  {
+   "id": "more",
+   "level": 0,
+   "do": "Ask if they would like more.",
+   "next": {
+    "yes": "bite",
+    "no": "after"
+   }
+  },
+  {
+   "id": "pause",
+   "level": 0,
+   "do": "Stop feeding. Keep them upright and let them cough.",
+   "next": {
+    "clears at once": "pause_report",
+    "keeps coughing": "pause_report",
+    "cannot breathe, speak or cough": "emergency"
+   }
+  },
+  {
+   "id": "pause_report",
+   "level": 0,
+   "do": "Give no more food or drink. Record what they were eating and what happened.",
+   "next": {
+    "ok": "handoff"
+   }
+  },
+  {
+   "id": "after",
+   "level": 1,
+   "do": "Check that the mouth is empty. Keep them upright for at least 30 minutes. Record how much they ate and drank.",
+   "next": {
+    "ok": "done",
+    "eating or drinking much less than usual": "handoff"
+   }
+  }
+ ]
+}

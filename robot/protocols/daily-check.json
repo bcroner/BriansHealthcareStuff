@@ -1,0 +1,120 @@
+{
+ "id": "DAILY-CHECK",
+ "version": "0.1",
+ "title": "Morning check",
+ "scope": "Adults who are awake. Limits for each reading come from the care plan.",
+ "reviewed_by": null,
+ "needs": [
+  "care plan limits"
+ ],
+ "sources": [
+  "https://www.heart.org/en/Health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home"
+ ],
+ "make_safe": "Remove the cuff. Leave the person seated or lying comfortably with the call button in reach.",
+ "steps": [
+  {
+   "id": "ask",
+   "level": 0,
+   "do": "Say who you are and what you want to do: ask how they feel and take a few readings. Ask if that is all right, and wait for an answer.",
+   "next": {
+    "yes": "feel",
+    "no": "declined",
+    "emergency signs": "emergency"
+   },
+   "consent": true
+  },
+  {
+   "id": "feel",
+   "level": 0,
+   "do": "Ask how they feel, and what is different from yesterday. Look and listen for chest pain, trouble breathing, a drooping face, sudden weakness, trouble speaking, heavy bleeding, fainting, or not waking.",
+   "next": {
+    "same as usual": "rest",
+    "something new": "rest_new",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "rest_new",
+   "level": 0,
+   "do": "Write down what is new in the person's own words. It will be passed on whatever the readings say.",
+   "next": {
+    "ok": "rest_then_report"
+   }
+  },
+  {
+   "id": "rest_then_report",
+   "level": 1,
+   "do": "Take temperature, pulse and oxygen level. Write them down with the time.",
+   "next": {
+    "taken": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "rest",
+   "level": 0,
+   "do": "Have them sit with back supported, feet flat and arm resting at heart level. Wait 5 quiet minutes.",
+   "next": {
+    "ok": "bp1",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "bp1",
+   "level": 2,
+   "do": "Place the cuff on the bare upper arm, just above the elbow bend. Nobody talks. Take a blood pressure reading.",
+   "next": {
+    "taken": "bp2",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "bp2",
+   "level": 2,
+   "do": "Wait at least 1 minute and take a second reading. Write both down.",
+   "next": {
+    "180/120 or below": "others",
+    "above 180/120": "symptoms",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "symptoms",
+   "level": 0,
+   "do": "Ask about chest pain, shortness of breath, back pain, numbness, weakness, change in vision, or trouble speaking.",
+   "next": {
+    "any": "emergency",
+    "none": "repeat"
+   }
+  },
+  {
+   "id": "repeat",
+   "level": 2,
+   "do": "Wait 5 quiet minutes and take the pressure again.",
+   "next": {
+    "180/120 or below": "others",
+    "above 180/120": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "others",
+   "level": 1,
+   "do": "Take temperature, pulse and oxygen level. Write them down with the time.",
+   "next": {
+    "taken": "compare",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "compare",
+   "level": 0,
+   "do": "Compare every reading with this person's care plan limits. A normal set of readings does not cancel a worry the person or family has.",
+   "next": {
+    "all within limits, no worries": "done",
+    "outside a limit": "handoff",
+    "someone is worried": "handoff"
+   }
+  }
+ ]
+}

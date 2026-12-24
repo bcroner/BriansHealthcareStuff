@@ -1,0 +1,130 @@
+{
+ "id": "GIVE-MEDICINE",
+ "version": "0.1",
+ "title": "Give a prescribed medicine by mouth",
+ "scope": "Adults, medicines already prescribed, swallowed only. No injections, no crushing, no first doses of a new medicine.",
+ "reviewed_by": null,
+ "needs": [
+  "signed prescription",
+  "allergy list",
+  "current medicine list",
+  "swallowing plan"
+ ],
+ "sources": [
+  "https://www.ncbi.nlm.nih.gov/books/NBK560654/",
+  "https://opentextbc.ca/nursingpharmacology/chapter/2-6-safe-medication-administration/"
+ ],
+ "make_safe": "Give nothing more. Keep the person upright, stay with them, and lock the medicine away.",
+ "steps": [
+  {
+   "id": "record_check",
+   "level": 0,
+   "do": "Read the record. Is this dose due now, not yet given, and with no unfinished entry?",
+   "next": {
+    "due": "person",
+    "already given": "done",
+    "unfinished entry": "handoff",
+    "not due": "done"
+   }
+  },
+  {
+   "id": "person",
+   "level": 0,
+   "do": "Confirm the person two ways, such as full name and date of birth.",
+   "next": {
+    "match": "allergy",
+    "no match": "handoff"
+   }
+  },
+  {
+   "id": "allergy",
+   "level": 0,
+   "do": "Compare the medicine with the allergy list. Ask the person about allergies.",
+   "next": {
+    "clear": "label",
+    "possible allergy": "handoff"
+   }
+  },
+  {
+   "id": "label",
+   "level": 1,
+   "do": "Scan and read the package. Medicine, strength, dose, route, time and expiry date must all match the prescription.",
+   "next": {
+    "all match": "condition",
+    "any difference": "handoff"
+   }
+  },
+  {
+   "id": "condition",
+   "level": 1,
+   "do": "Take any reading the prescription asks for first. Is the person awake, upright and able to swallow?",
+   "next": {
+    "ready": "ask",
+    "reading outside the prescription's limits": "handoff",
+    "not able": "handoff",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "ask",
+   "level": 0,
+   "do": "Say who you are and what you want to do: give this medicine, and what it is for. Ask if that is all right, and wait for an answer.",
+   "next": {
+    "yes": "start",
+    "no": "declined",
+    "emergency signs": "emergency"
+   },
+   "consent": true
+  },
+  {
+   "id": "start",
+   "level": 1,
+   "do": "Take out one dose and check it against the prescription again. Write 'dose started' with the time.",
+   "next": {
+    "match and written": "give",
+    "any difference": "handoff",
+    "could not write": "handoff"
+   }
+  },
+  {
+   "id": "give",
+   "level": 3,
+   "do": "Give the dose with water. Watch until it is swallowed.",
+   "next": {
+    "swallowed": "record",
+    "spat out": "report",
+    "refused": "report",
+    "choking": "emergency"
+   },
+   "once": "report"
+  },
+  {
+   "id": "record",
+   "level": 0,
+   "do": "Record the dose as given, with the time.",
+   "next": {
+    "ok": "watch",
+    "could not write": "report"
+   }
+  },
+  {
+   "id": "watch",
+   "level": 0,
+   "do": "Stay for the time the prescription states. Watch for rash, swelling, trouble breathing, or unusual sleepiness.",
+   "next": {
+    "no change": "done",
+    "rash or sleepiness": "report",
+    "swelling or trouble breathing": "emergency",
+    "emergency signs": "emergency"
+   }
+  },
+  {
+   "id": "report",
+   "level": 0,
+   "do": "Record exactly what happened. Do not give any more. Treat the dose as given until someone decides otherwise.",
+   "next": {
+    "ok": "handoff"
+   }
+  }
+ ]
+}
