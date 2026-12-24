@@ -1,7 +1,7 @@
 {
  "version": "0.1",
- "_note": "Starting point. No vote has been held, so nothing is limited. The bars are proposals; the people set them.",
- "rules": {"limit_bar": 0.5, "limit_quorum": 0.5, "restore_bar": 0.5, "protected_bar": 0.75},
+ "_note": "Starting point. No vote has been held, so nothing is limited. There is no minimum turnout: one voter can decide. The bars are proposals; the people set them.",
+ "rules": {"limit_bar": 0.5, "limit_quorum": 0, "restore_bar": 0.5, "protected_bar": 0.75},
  "protected": ["emergency care", "pain relief", "food and water", "being kept clean", "company at the end of life"],
  "votes": []
 }

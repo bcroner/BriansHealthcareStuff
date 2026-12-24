@@ -27,9 +27,17 @@ class TestCareList(unittest.TestCase):
         self.assertEqual(self.ans(vote("limit", 51, 49, 1)), "not provided here")
         self.assertEqual(self.ans(vote("limit", 50, 50, 1)), "provide")
 
-    def test_low_turnout_cannot_take_care_away_but_can_give_it_back(self):
+    def test_one_voter_decides_both_ways(self):
+        self.assertEqual(self.ans(vote("limit", 1, 0, 1)), "not provided here")
+        self.assertEqual(self.ans(vote("limit", 1, 0, 1), vote("restore", 1, 0, 2)), "provide")
+        self.assertEqual(self.ans(vote("limit", 1, 0, 1, "pain relief"), t="pain relief"), "not provided here")
+
+    def test_nobody_voting_changes_nothing(self):
+        self.assertEqual(self.ans(vote("limit", 0, 0, 1)), "provide")
+
+    def test_a_quorum_can_still_be_set(self):
+        self.d["rules"]["limit_quorum"] = 0.5
         self.assertEqual(self.ans(vote("limit", 49, 0, 1)), "provide")
-        self.assertEqual(self.ans(vote("limit", 60, 0, 1), vote("restore", 2, 1, 2)), "provide")
 
     def test_failed_votes_change_nothing(self):
         self.assertEqual(self.ans(vote("limit", 60, 0, 1), vote("restore", 1, 2, 2)), "not provided here")

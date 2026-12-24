@@ -1,4 +1,4 @@
-# How care decisions are made, version 0.2
+# How care decisions are made, version 0.3
 
 **The owner's principle:** maximize the patient's health and well-being first, while making sure this does not come at an unbearable cost to society. Maximizing social value is the reason for maximizing patient health.
 
@@ -55,13 +55,18 @@ This follows the shape of England's [Mental Capacity Act](https://www.legislatio
 
 **Everything is provided until the people vote to limit it.** While a vote is open, nothing changes.
 
-| Vote | Bar **[proposed]** | Turnout needed **[proposed]** |
-|---|---|---|
-| Limit a treatment | More than half | Half of everyone on the roll |
-| Bring a treatment back | More than half | None |
-| Limit protected care | Three quarters, NOMGR's bar for ratifying an amendment | Half of everyone on the roll |
+| Vote | Bar **[proposed]** |
+|---|---|
+| Limit a treatment | More than half of those who vote |
+| Bring a treatment back | More than half of those who vote |
+| Limit protected care | Three quarters of those who vote, NOMGR's bar for ratifying an amendment |
 
-It is harder to take care away than to give it back, on purpose. A mistake in one direction costs money, and in the other it costs lives.
+**Decided: there is no minimum turnout.** If one person votes, that person decides. Power comes with the responsibility to use it, and not voting leaves the decision to those who do.
+
+**What that means in practice:** one voter can limit any treatment for everyone, protected care included, because one vote out of one is 100%. One voter can also bring it back. Two things soften this without setting a turnout **[proposed]**:
+
+- **Notice.** Every ballot is announced well ahead, to everyone on the roll, and by name of treatment to the patients now receiving it.
+- **A way to vote from bed.** Skipping a vote is only a choice if voting was possible. Someone unconscious or in surgery did not neglect a duty.
 
 **Protected care:** emergency care, pain relief, food and water, being kept clean, and company at the end of life.
 
@@ -102,6 +107,6 @@ Also decided by vote:
 ## 6. Still to decide
 
 - **Which roll votes?** Everyone on NOMGR, or everyone the network serves?
-- **The bars and the turnout** in section 4.
-- **How do very ill people vote?** They need a way that works from a hospital bed, and enough notice.
+- **The bars** in section 4, and how much notice a ballot needs.
+- **How do very ill people vote?** They need a way that works from a hospital bed.
 - **Who writes the ballot facts?** Whoever does has real power over the result. One option: anyone may write them, and opponents may add a reply of equal length.
